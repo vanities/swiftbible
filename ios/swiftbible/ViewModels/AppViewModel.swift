@@ -71,6 +71,14 @@ class AppViewModel {
             UserDefaults.standard.set(selectedVersion.rawValue, forKey: "selectedVersion")
         }
     }
+    /// The book whose chapters the book picker's right page shows. Kept here
+    /// so a pick made on one screen shows on the next, and saved so a launch
+    /// opens where the last one left off. Empty means the first book.
+    var pickedBookName: String {
+        didSet {
+            UserDefaults.standard.set(pickedBookName, forKey: BookSpread.selectionKey)
+        }
+    }
     var navigationPath = NavigationPath()
     var donationFlowRequest: DonationRequest?
     var donationVariant: DonationPromptVariant = .control
@@ -185,5 +193,6 @@ class AppViewModel {
         // Load saved version from UserDefaults
         let savedVersion = UserDefaults.standard.string(forKey: "selectedVersion") ?? Version.kjv.rawValue
         self.selectedVersion = Version(rawValue: savedVersion) ?? .kjv
+        self.pickedBookName = UserDefaults.standard.string(forKey: BookSpread.selectionKey) ?? ""
     }
 }

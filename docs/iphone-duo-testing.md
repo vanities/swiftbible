@@ -81,6 +81,10 @@ On 2026-10-04 a scoped Xcode 27.1 XCTest set XCUIDevice.shared.orientation to la
 
 Keep equal physical chapter pages, the current chapter on the left and the next chapter on the right, and a small outside text inset. Verify edge turns, verse actions, and the selected chapter pair across folding.
 
+On the open inner display the Bible tab is a two-page book picker: every book on the left page, the picked book's chapters on the right, the seam on the hinge. Closing the device shows the picked book's chapters on the outer display, and opening it again returns to both pages. Verify that picking a book leaves the left page in place, that a chapter opens the reader, and that a search keeps both pages with the keyboard up.
+
+`testOpenBookPickerShowsChaptersBesideBooks` covers the picker on a flat open Duo with `TEST_RUNNER_DUO_CAPTURE=1`. The two folded tests skip unless `TEST_RUNNER_DUO_FOLDED=1` is also set, and the largest-text one also needs `TEST_RUNNER_DUO_LARGE_TEXT=1` with the simulator's text size set first (`xcrun simctl ui <UDID> content_size accessibility-extra-extra-extra-large`). A skipped test reports success, so read the log for "skipped" before calling a pose verified.
+
 Installed app bundle ID: `com.vanities.swiftbible`.
 
 ## Sources
