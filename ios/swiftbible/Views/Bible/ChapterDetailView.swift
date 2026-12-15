@@ -401,18 +401,12 @@ struct ChapterDetailView: View {
     }
 
     private func usesBookSpread(in geometry: GeometryProxy) -> Bool {
-        guard horizontalSizeClass == .regular, geometry.size.width >= 580, geometry.size.height >= 350 else {
-            return false
-        }
-        if !dynamicTypeSize.isAccessibilitySize { return true }
-        #if IPHONE_DUO_LAYOUTS
-            if #available(iOS 27.1, *) {
-                // A wide accessibility page is useful when flat, but would run
-                // text through the hinge when bent. Keep folded pages separate.
-                return !geometry.reservedRegions(kind: .division).isEmpty
-            }
-        #endif
-        return false
+        BookSpread.fits(
+            geometry.size,
+            horizontalSizeClass: horizontalSizeClass,
+            largeText: dynamicTypeSize.isAccessibilitySize,
+            bent: BookSpread.isBent(geometry)
+        )
     }
 
     private var singlePage: some View {
@@ -504,7 +498,7 @@ struct ChapterDetailView: View {
     @ViewBuilder
     private func spreadPages(in geometry: GeometryProxy) -> some View {
         #if IPHONE_DUO_LAYOUTS
-            if #available(iOS 27.1, *), !geometry.reservedRegions(kind: .division).isEmpty {
+            if #available(iOS 27.1, *), BookSpread.isBent(geometry) {
                 // When bent, each page stays entirely in its own region. Tabletop
                 // poses may place the pages above and below the hinge.
                 ArrangementView {

@@ -60,6 +60,10 @@
 		954BC9ED2C85012200FFCFA6 /* BookDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 954BC9EC2C85012200FFCFA6 /* BookDetailView.swift */; };
 		954BC9F02C8501C900FFCFA6 /* ChapterDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 954BC9EF2C8501C900FFCFA6 /* ChapterDetailView.swift */; };
 		SB0000022F0000010PULLNAV /* ChapterPullNavigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = SB0000012F0000010PULLNAV /* ChapterPullNavigation.swift */; };
+		SB00000C2F0000010SPREAD1 /* BookSpread.swift in Sources */ = {isa = PBXBuildFile; fileRef = SB00000B2F0000010SPREAD1 /* BookSpread.swift */; };
+		SB00000E2F0000010SPREAD2 /* BibleSpreadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = SB00000D2F0000010SPREAD2 /* BibleSpreadView.swift */; };
+		SB00001A2F0000010SPREAD3 /* BibleBookList.swift in Sources */ = {isa = PBXBuildFile; fileRef = SB00000F2F0000010SPREAD3 /* BibleBookList.swift */; };
+		SB00001C2F0000010SPREAD4 /* ChapterList.swift in Sources */ = {isa = PBXBuildFile; fileRef = SB00001B2F0000010SPREAD4 /* ChapterList.swift */; };
 		SB0000042F0000010DBGBDGE /* ReadTrackerDebugBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = SB0000032F0000010DBGBDGE /* ReadTrackerDebugBadge.swift */; };
 		SB0000062F0000010ONBFEAT /* OnboardingFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = SB0000052F0000010ONBFEAT /* OnboardingFeature.swift */; };
 		SB0000082F0000010ONBPAGE /* OnboardingPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = SB0000072F0000010ONBPAGE /* OnboardingPage.swift */; };
@@ -281,6 +285,10 @@
 		954BC9EC2C85012200FFCFA6 /* BookDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookDetailView.swift; sourceTree = "<group>"; };
 		954BC9EF2C8501C900FFCFA6 /* ChapterDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChapterDetailView.swift; sourceTree = "<group>"; };
 		SB0000012F0000010PULLNAV /* ChapterPullNavigation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChapterPullNavigation.swift; sourceTree = "<group>"; };
+		SB00000B2F0000010SPREAD1 /* BookSpread.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookSpread.swift; sourceTree = "<group>"; };
+		SB00000D2F0000010SPREAD2 /* BibleSpreadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BibleSpreadView.swift; sourceTree = "<group>"; };
+		SB00000F2F0000010SPREAD3 /* BibleBookList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BibleBookList.swift; sourceTree = "<group>"; };
+		SB00001B2F0000010SPREAD4 /* ChapterList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChapterList.swift; sourceTree = "<group>"; };
 		SB0000032F0000010DBGBDGE /* ReadTrackerDebugBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadTrackerDebugBadge.swift; sourceTree = "<group>"; };
 		SB0000052F0000010ONBFEAT /* OnboardingFeature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingFeature.swift; sourceTree = "<group>"; };
 		SB0000072F0000010ONBPAGE /* OnboardingPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingPage.swift; sourceTree = "<group>"; };
@@ -516,6 +524,10 @@
 				DD0003INTROS000000000002 /* BookIntroView.swift */,
 				954BC9EF2C8501C900FFCFA6 /* ChapterDetailView.swift */,
 				SB0000012F0000010PULLNAV /* ChapterPullNavigation.swift */,
+				SB00000B2F0000010SPREAD1 /* BookSpread.swift */,
+				SB00000D2F0000010SPREAD2 /* BibleSpreadView.swift */,
+				SB00000F2F0000010SPREAD3 /* BibleBookList.swift */,
+				SB00001B2F0000010SPREAD4 /* ChapterList.swift */,
 				SB0000032F0000010DBGBDGE /* ReadTrackerDebugBadge.swift */,
 				952F39CC2C8B58A0009A412D /* ParagraphView.swift */,
 				954BC9F12C85112D00FFCFA6 /* SearchBar.swift */,
@@ -1104,6 +1116,10 @@
 				952F39CD2C8B58A0009A412D /* ParagraphView.swift in Sources */,
 				954BC9F02C8501C900FFCFA6 /* ChapterDetailView.swift in Sources */,
 				SB0000022F0000010PULLNAV /* ChapterPullNavigation.swift in Sources */,
+				SB00000C2F0000010SPREAD1 /* BookSpread.swift in Sources */,
+				SB00000E2F0000010SPREAD2 /* BibleSpreadView.swift in Sources */,
+				SB00001A2F0000010SPREAD3 /* BibleBookList.swift in Sources */,
+				SB00001C2F0000010SPREAD4 /* ChapterList.swift in Sources */,
 				SB0000042F0000010DBGBDGE /* ReadTrackerDebugBadge.swift in Sources */,
 				SB0000062F0000010ONBFEAT /* OnboardingFeature.swift in Sources */,
 				SB0000082F0000010ONBPAGE /* OnboardingPage.swift in Sources */,

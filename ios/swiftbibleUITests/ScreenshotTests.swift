@@ -45,7 +45,10 @@ final class ScreenshotTests: XCTestCase {
             "-bookmarkChapterNumber", "3",
             "-bookmarkVerseNumber", "16",
             "-lastHistoryArticleId", "origins-timeline",
-            "-lastHistoryArticleAt", "1746100000"
+            "-lastHistoryArticleAt", "1746100000",
+            // A wide window opens the book list at the book picked last time.
+            // Start every run at Genesis, whatever an earlier run picked.
+            "-bookPickerSelectedBook", "Genesis"
         ]
         if isDark {
             // Forces the app to run in dark appearance regardless of the
@@ -96,6 +99,42 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["BookPageChapter3"].firstMatch.waitForExistence(timeout: 5))
         XCTAssertTrue(app.descendants(matching: .any)["BookPageChapter4"].firstMatch.exists)
         saveScreenshot(named: "flat_02_next_chapters")
+    }
+
+    @MainActor
+    func testOpenBookPickerShowsChaptersBesideBooks() throws {
+        // Not in a folded run: a bent picker keeps its pages clear of the hinge, so the seam check below fails.
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["DUO_CAPTURE"] == "1"
+                          && ProcessInfo.processInfo.environment["DUO_FOLDED"] != "1",
+                          "Run this layout regression on the fully open, flat Duo simulator.")
+        continueAfterFailure = false
+        let books = app.descendants(matching: .any)["BookPickerBooks"].firstMatch
+        let chapters = app.descendants(matching: .any)["BookPickerChapters"].firstMatch
+        XCTAssertTrue(books.waitForExistence(timeout: 15))
+        XCTAssertTrue(chapters.staticTexts["Genesis, The First Book of Moses: Called Genesis"]
+            .waitForExistence(timeout: 5), "An open Duo shows a book's chapters before any tap.")
+        XCTAssertTrue(chapters.staticTexts["Chapter 1"].exists)
+        // The app's own frame stays portrait on an open Duo. The window's is the one the pages share.
+        let window = app.windows.firstMatch.frame
+        print("DUO_PICKER_FRAMES: books=\(books.frame), chapters=\(chapters.frame), window=\(window)")
+        saveScreenshot(named: "picker_01_books_beside_chapters")
+        XCTAssertEqual(books.frame.maxX, window.midX, accuracy: 1,
+                       "The seam between the pages must sit on the hinge.")
+        XCTAssertEqual(chapters.frame.minX - books.frame.maxX, 1, accuracy: 1,
+                       "Only the seam should separate the pages.")
+
+        books.staticTexts["Exodus"].tap()
+        XCTAssertTrue(chapters.staticTexts["Exodus, The Second Book of Moses: Called Exodus"]
+            .waitForExistence(timeout: 5), "Picking a book must put its name over the right page.")
+        XCTAssertTrue(books.staticTexts["Genesis"].exists, "Picking a book must leave the book list in place.")
+        saveScreenshot(named: "picker_02_picked_book")
+
+        chapters.staticTexts["Chapter 2"].tap()
+        let page = app.descendants(matching: .any)["BookPageChapter2"].firstMatch
+        XCTAssertTrue(page.waitForExistence(timeout: 10), "A chapter on the right page must open the reader.")
+        // The page's identifier carries only the chapter number, and Genesis has a chapter 2 as well.
+        XCTAssertTrue(page.staticTexts.containing(NSPredicate(format: "label CONTAINS[c] %@", "house of Levi"))
+            .firstMatch.waitForExistence(timeout: 5), "The reader must open the picked book, Exodus, not Genesis.")
     }
 
     @MainActor
@@ -404,7 +443,10 @@ final class ScreenshotTests: XCTestCase {
         if backButton.waitForExistence(timeout: 3) {
             backButton.tap()  // verses → chapters
             Thread.sleep(forTimeInterval: 0.4)
-            backButton.tap()  // chapters → book list
+            // A wide window shows books beside chapters, so one tap is already home.
+            if backButton.exists {
+                backButton.tap()  // chapters → book list
+            }
             Thread.sleep(forTimeInterval: 0.6)
         }
         // Use the search field — deterministic across iPhone/iPad and avoids

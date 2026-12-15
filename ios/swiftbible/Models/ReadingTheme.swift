@@ -206,6 +206,13 @@ extension View {
         listRowBackground(readingThemeRowBackground(reading))
     }
 
+    /// The same row in a list that sits beside the page it controls. The picked
+    /// row carries a tint in every theme, so it still reads as picked on a
+    /// themed surface; High Contrast keeps its outline as well.
+    func readingThemeRow(_ reading: ReadingTheme, picked: Bool) -> some View {
+        listRowBackground(picked ? readingThemePickedRowBackground(reading) : readingThemeRowBackground(reading))
+    }
+
     /// Tints a List Section's rows to a subtle raised "card" surface on the
     /// themed background (instead of standard white grouped cells). High Contrast
     /// outlines each row instead. Apply to each Section. No-op for `.system`.
@@ -246,6 +253,25 @@ private func highContrastRowOutline() -> AnyView {
             .padding(.horizontal, 5)
             .padding(.vertical, 4)
     )
+}
+
+private func readingThemePickedRowBackground(_ reading: ReadingTheme) -> AnyView? {
+    let tint = Color.accentColor.opacity(0.16)
+    switch reading {
+    case .system:
+        // A custom background replaces the cell's own, so put the tint on the cell color.
+        return AnyView(Color(.secondarySystemGroupedBackground).overlay(tint))
+    case .highContrast:
+        let shape = RoundedRectangle(cornerRadius: 7, style: .continuous)
+        return AnyView(
+            shape.fill(tint)
+                .overlay(shape.strokeBorder(Color.primary, lineWidth: 1.5))
+                .padding(.horizontal, 5)
+                .padding(.vertical, 4)
+        )
+    case .sepia, .trueBlack:
+        return AnyView(tint)
+    }
 }
 
 private func readingThemeRowBackground(_ reading: ReadingTheme) -> AnyView? {

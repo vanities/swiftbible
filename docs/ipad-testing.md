@@ -19,6 +19,8 @@ Python capture/package helpers run with `uv run --with pillow python`. Run one U
 
 ## App behavior and validation
 
+A regular-width window at least 580 x 350 pt opens the Bible tab as a two-page book picker: books on the left, the picked book's chapters on the right. At an accessibility text size it keeps the single book list instead (`BookSpread.fits`), because one wide page serves large text better than two narrow ones; that is the intended layout, not a failure. With the tab bar on top the picker keeps the navigation bar, because hiding it there let both pages slide up under the tabs after a chapter was opened and closed; check that path. Beside the tab sidebar the left page is the narrower one.
+
 The regular-width reader shows two equal pages with consecutive chapters. Keep the small outside text inset (10 pt) so letters remain readable at the screen edges; the center rule separates the pages. Edge taps move a chapter pair. Verse actions on the right page must target that chapter, including bookmarks and notes. Confirm the same chapter pair after resizing or a pose change. Build 1.64 (32) matches the app, widget, and watch targets.
 
 The iPad mini portrait walkthrough verifies chapters 1/2, a right-page bookmark, next/previous chapter pairs, translations, search, Explain, devotional, More, and settings. Explain uses the existing test response; no paid request is made.
