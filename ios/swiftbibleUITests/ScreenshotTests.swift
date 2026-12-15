@@ -103,7 +103,9 @@ final class ScreenshotTests: XCTestCase {
 
     @MainActor
     func testOpenBookPickerShowsChaptersBesideBooks() throws {
-        try XCTSkipUnless(ProcessInfo.processInfo.environment["DUO_CAPTURE"] == "1",
+        // Not in a folded run: a bent picker keeps its pages clear of the hinge, so the seam check below fails.
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["DUO_CAPTURE"] == "1"
+                          && ProcessInfo.processInfo.environment["DUO_FOLDED"] != "1",
                           "Run this layout regression on the fully open, flat Duo simulator.")
         continueAfterFailure = false
         let books = app.descendants(matching: .any)["BookPickerBooks"].firstMatch
@@ -128,8 +130,11 @@ final class ScreenshotTests: XCTestCase {
         saveScreenshot(named: "picker_02_picked_book")
 
         chapters.staticTexts["Chapter 2"].tap()
-        XCTAssertTrue(app.descendants(matching: .any)["BookPageChapter2"].firstMatch.waitForExistence(timeout: 10),
-                      "A chapter on the right page must open the reader.")
+        let page = app.descendants(matching: .any)["BookPageChapter2"].firstMatch
+        XCTAssertTrue(page.waitForExistence(timeout: 10), "A chapter on the right page must open the reader.")
+        // The page's identifier carries only the chapter number, and Genesis has a chapter 2 as well.
+        XCTAssertTrue(page.staticTexts.containing(NSPredicate(format: "label CONTAINS[c] %@", "house of Levi"))
+            .firstMatch.waitForExistence(timeout: 5), "The reader must open the picked book, Exodus, not Genesis.")
     }
 
     @MainActor
